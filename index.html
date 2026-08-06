@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+	<head>
+		
+		<!-- META BÁSICA -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+
+		<title>Sala de Bate-Papo</title>
+		<meta name="description" content="Salas de Bate-Papo e Video ao Vivo">
+		<link rel="canonical" href="https://marcelossdev.github.io/live-room">
+
+		<!-- FAVICON -->
+		<link rel="icon" href="img/logo.ico" sizes="any">
+		<link rel="apple-touch-icon" href="img/logo.ico">
+
+		<!-- OPEN GRAPH (WhatsApp / Facebook / Discord / LinkedIn) -->
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Salas de Bate-Papo">
+		<meta property="og:description" content="Salas de Bate-Papo e Video ao Vivo">
+		<meta property="og:url" content="https://marcelossdev.github.io/live-room">
+		<meta property="og:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlDDs2hEGf-R-hGaLizu9UxSdPr1Sl6PVXCg&s">
+		<meta property="og:image:width" content="900">
+		<meta property="og:image:height" content="900">
+
+		<!-- TWITTER PREVIEW -->
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="Chat de Bate-Papo Terra">
+		<meta name="twitter:description" content="Salas de Bate-Papo e Video ao Vivo">
+		<meta name="twitter:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlDDs2hEGf-R-hGaLizu9UxSdPr1Sl6PVXCg&s">
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="css/index.css">
+		<link rel="stylesheet" type="text/css" href="fontawesome/css/all.min.css">
+
+		<!--Script Scaledrone-->
+		<script type="text/javascript" src='https://cdn.scaledrone.com/scaledrone.min.js'></script>
+
+	</head>
+
+	<body>
+
+		<header>
+			<div class="header">
+				<a href="index.html"><img src="img/terra-logo.jpeg"/></a>
+				<h1>CRIE SUA SALA +</h1>
+			</div>
+		</header>
+
+		<div class="overlay"></div>
+		
+		<section class="sala-config" style="display: none;">
+			<div class="sala-titulo">
+				<i class="fa-solid fa-gears"></i>
+				<span>Configurações da Sala</span>
+				<i id="close-form" class="fa-solid fa-circle-xmark"></i>
+			</div>
+
+			<div class="sala-config-details">
+
+				<form id="form-criar-sala">
+
+					<div class="campo-nome">
+						<i class="fa-regular fa-file-lines"></i><label for="nome">Nome da Sala</label>
+						<input 
+							type="text" 
+							id="nome"
+							name="nome" 
+							placeholder="Crie um nome para a sala"
+							maxlength="30"
+							required
+						>
+					</div>
+
+					<div class="campo-id">
+						<i class="fa-solid fa-user"></i><label for="nome">Seu Id</label>
+						<input 
+							type="text" 
+							id="nick"
+							name="nick" 
+							placeholder="Crie um id"
+							maxlength="30"
+							required
+						>
+					</div>
+
+					<div class="campo-tema">
+						<i class="fa-solid fa-table-cells-large"></i><label for="tema">Categoria</label>
+						<select required id="tema" name="tema" class="placeholder">
+							<option value="" disabled selected>Selecione um tema</option>
+							<option value="alimentacao">Alimentação</option>
+							<option value="ciencia">Ciência</option>
+							<option value="cinema">Cinema</option>
+							<option value="educacao">Educação</option>
+							<option value="esportes">Esportes</option>
+							<option value="fitness">Fitness</option>
+							<option value="games">Games</option>
+							<option value="geek">Geek</option>
+							<option value="musica">Música</option>
+							<option value="religiao">Religião</option>
+							<option value="saude">Saúde</option>
+							<option value="tecnologia">Tecnologia</option>
+							<option value="viagem">Viagem</option>
+							<option value="outro">Outro</option>
+						</select>
+
+						<input 
+							type="text" 
+							class="outro-tema" 
+							id="outro-tema"
+							placeholder="Digite o tema"
+							name="outro_tema"						
+						>
+
+					</div>
+
+				
+
+					<div class="campo-imagem">
+						
+						<i class="fa-regular fa-image"></i>
+						<label for="imagem-sala">Adicione uma imagem para sua sala (Opcional)</label>
+						<input 
+							type="file"
+							id="imagem-sala"
+							name="imagem"
+							accept="image/*"
+						>
+					</div>
+
+						<div class="preview-imagem">
+							<img id="preview-sala" src="">
+						</div>
+
+					<div class="campo-quantidade">
+						<i class="fa-solid fa-users"></i><label for="quantidade">Quantidade Máxima</label>
+						<br/>
+						<input type="hidden" id="quantidade" name="quantidade" required>
+						<button type="button">2</button>
+						<button type="button">3</button>
+						<button type="button">4</button>
+					</div>
+					<p class="erro-quantidade">
+						Escolha uma quantidade mínima de pessoas
+					</p>
+
+					<div class="campo-privado">
+						<label class="switch">
+							<i class="fa-solid fa-lock"></i>
+							<input type="checkbox" name="privado">
+							Sala Privada
+							<span class="slider"></span>						
+						</label>
+
+						<label class="sala-senha">Crie uma senha para sua sala</label>
+						<p class="erro-senha">
+						Crie sua senha com 4 números
+						</p>
+
+						<input 
+							type="text" 
+							id="sala-senha"
+							name="senha"
+							placeholder="Crie sua senha"
+							maxlength="4"
+						>
+					</div>	
+
+					<button type="submit" class="criar-sala">Criar Sala</button>
+
+				</form>
+
+			</div>
+
+		</section>
+
+		<nav class="temas">
+			<ul class="temas-single">
+				<li>Recentes</li>
+				<li>Alimentação</li>
+				<li>Ciência</li>
+				<li>Educação</li>
+				<li>Esportes</li>
+				<li>Geek</li>
+				<li>Música</li>
+				<li>Cinema</li>
+				<li>Games</li>
+				<li>Fitness</li>
+				<li>Religião</li>
+				<li>Saúde</li>
+			</ul>
+
+			<div class="indicator"></div>
+
+			<div class="plus-flex">
+				<p>Mais<i class="fa-solid fa-angle-up"></i></p> 
+			</div>
+
+			<div class="temas-plus">
+				<ul>
+					<li>Tecnologia</li>
+					<li>Viagem</li>
+					<li>Outro</li>
+				</ul>
+			</div>
+			
+		</nav>
+
+		<div class="border"></div>
+
+		<section class="salas">
+			<h1 style="color: rgb(4, 153, 4);">Salas de Bate-Papo Ativas</h1>
+			<div class="border-2"></div>
+
+				<div class="salas-container">
+
+					<div class="sala-single-container">
+
+						<article class="sala-single">
+							<div class="sala-img">
+								<label class="upload-area">
+									<img src="img/logo-sala.jpeg" alt="">
+								</label>
+							</div>
+
+							<div class="sala-legenda">
+								<p class="sala-nome">Chat Online Teste</p>
+								<p class="sala-tema">Esportes</p>
+								<span class="sala-quantidade">0/4</span>
+								<i class="user-off" class="fa-regular fa-user"></i><i  class="user-on" class="fa-solid fa-user"></i>
+								<i  class="user-off" class="fa-regular fa-user"></i><i  class="user-on" class="fa-solid fa-user"></i>
+								<i class="user-off" class="fa-regular fa-user"></i><i class="user-on" class="fa-solid fa-user"></i>
+								<i class="user-off" class="fa-regular fa-user"></i><i class="user-on" class="fa-solid fa-user"></i>
+								<br/>
+								<span class="pub">Pública<i class="fa-solid fa-lock-open" class="open"></i></i></span>
+								<span class="priv">Privada<i class="fa-solid fa-lock" class="lock"></i></span>
+								<button class="entrar">Entrar na Sala</button>
+							</div>
+						</article>																	
+
+					</div>
+				</div>
+		</section>
+
+		<section class="sala-login" style="display:none;">
+			<div class="sala-titulo">
+				<i class="fa-solid fa-circle-info"></i>
+				<span>Informações</span>
+				<i id="close-form-2" class="fa-solid fa-circle-xmark"></i>
+			</div>
+
+			<div class="sala-config-details">
+
+				<form id="form-entrar-sala">
+					
+					<div class="campo-id">
+						<i class="fa-solid fa-user"></i><label for="nome">Seu Id</label>
+						<input 
+							type="text" 
+							id="nick2"
+							name="nick" 
+							placeholder="Crie um id"
+							maxlength="30"
+							required
+						>
+					</div>
+
+					<div class="campo-privado">
+						<i class="fa-solid fa-key"></i>
+						<label style="display: inline-block; margin-top: 0px; margin-left: 10px;" class="sala-senha">Digite a senha da sala</label>
+							<p class="erro-senha">
+							Digite a senha com 4 números
+							</p>
+
+							<input 
+								style="display: block; margin-top: 5px;"
+								type="text" 
+								id="sala-senha-2"
+								name="senha"
+								placeholder="Digite a senha"
+								maxlength="4"
+							>
+					</div>	
+
+					<button type="submit" class="entrar-sala">Entrar</button>
+
+				</form>
+			</div>
+		</section>					
+
+		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+		<script src="js/jquery.js"></script>
+		<script src="js/supabase.js"></script>
+		<script src="js/nav.js"></script>
+		<script src="js/index.js"></script>
+	</body>
+
+</html>

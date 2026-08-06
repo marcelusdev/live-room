@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+	<head>
+		
+		<!-- META BÁSICA -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+
+		<title>Sala de Bate-Papo</title>
+		<meta name="description" content="Salas de Bate-Papo e Video ao Vivo">
+		<link rel="canonical" href="https://marcelossdev.github.io/live-room">
+
+		<!-- FAVICON -->
+		<link rel="icon" href="img/logo.ico" sizes="any">
+		<link rel="apple-touch-icon" href="img/logo.ico">
+
+		<!-- OPEN GRAPH (WhatsApp / Facebook / Discord / LinkedIn) -->
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Salas de Bate-Papo">
+		<meta property="og:description" content="Salas de Bate-Papo e Video ao Vivo">
+		<meta property="og:url" content="https://marcelossdev.github.io/live-room">
+		<meta property="og:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlDDs2hEGf-R-hGaLizu9UxSdPr1Sl6PVXCg&s">
+		<meta property="og:image:width" content="900">
+		<meta property="og:image:height" content="900">
+
+		<!-- TWITTER PREVIEW -->
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="Chat de Bate-Papo Terra">
+		<meta name="twitter:description" content="Salas de Bate-Papo e Video ao Vivo">
+		<meta name="twitter:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlDDs2hEGf-R-hGaLizu9UxSdPr1Sl6PVXCg&s">
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="css/sala.css">
+		<link rel="stylesheet" type="text/css" href="fontawesome/css/all.min.css">
+
+		<!--Script Scaledrone-->
+		<script type="text/javascript" src='https://cdn.scaledrone.com/scaledrone.min.js'></script>
+
+	</head>
+
+	<body>
+
+        <div class="sala">
+
+            <!-- 💬 CHAT -->
+            <div class="chat">
+
+				<h2>Chat</h2>
+
+                <!-- mensagens -->
+                <div id="mensagens"></div>
+
+                <!-- input -->
+                <div class="chat-input">
+						<textarea type="text" id="input-msg" placeholder="Digite uma mensagem..."></textarea>
+						<button id="btn-enviar"><i class="fa-solid fa-paper-plane"></i></button>
+						<input type="file" id="input-img" multiple />
+						<label for="input-img" class="custom-file">
+							<i class="fa-solid fa-paperclip"></i>						
+						</label>
+				</div>
+
+            </div>
+
+			<!-- 🎥 TOPO: AREA DE STREAM -->
+            <div class="stream-area">
+                <h2>Streams</h2>
+
+                <div class="streams-container">
+<!--
+					<div class="row">
+						 <div class="stream-box">EU E QUEM</div>
+						 <div class="stream-box">EU E QUEM</div>
+					</div>
+-->
+
+                </div>
+            </div>
+
+        </div>
+
+
+		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+		<script src="js/jquery.js"></script>
+        <script src="js/supabase.js"></script>
+		<script src="js/sala.js"></script>
+		<script src="js/stream.js"></script>
+        <script src="js/index.js"></script>
+
+	</body>
+
+</html>
