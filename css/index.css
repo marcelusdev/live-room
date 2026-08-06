@@ -468,7 +468,7 @@ nav.temas{
 }
 
 .temas-plus li{
-	width: 125px;
+	width: 140px;
 	background-color: #ccc;
 	padding: 10px !important;
 	text-align: center;
@@ -749,10 +749,5 @@ video{
 		left: 15%;
 		transform: translateX(-15%);
 	}
-
-	.temas-plus ul li{
-    	font-size: 18px;
-  }
-
 
 }	
