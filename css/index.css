@@ -750,4 +750,9 @@ video{
 		transform: translateX(-15%);
 	}
 
+	.temas-plus ul li{
+    	width: 140px !important;
+  }
+
+
 }	
