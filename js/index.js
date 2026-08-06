@@ -235,7 +235,7 @@ async function limparSalasVazias() { //Função para limpar salas "vazias" depoi
 //New Date - Será o novo tempo definido
 //Date.now - Pegamos o tempo atual (em milissegundos) menos o tempo definido de espera
 // toISOString - e convertemos para o formato do banco
-const limite = new Date(Date.now() - 1000000).toISOString(); 
+const limite = new Date(Date.now() - 600000).toISOString(); 
 
 const { data: salas, error } = await client //Aqui requisitamos o banco
   .from("salas") //Tabela salas
